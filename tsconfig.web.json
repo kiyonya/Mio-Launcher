@@ -4,15 +4,18 @@
     "mio-app/renderer/src/env.d.ts",
     "mio-app/renderer/src/**/*",
     "mio-app/renderer/src/**/*.vue",
-    "mio-app/preload/*.d.ts"
+    "mio-app/preload/*.d.ts",
+    "mio-core/**/*"
   ],
+  
   "compilerOptions": {
     "composite": true,
-    "baseUrl": ".",
+   
     "paths": {
       "@renderer/*": [
-        "mio-app/renderer/src/*"
-      ]
+        "./mio-app/renderer/src/*"
+      ],
+      "@core/*": ["./mio-core/src/*"]
     }
   }
 }

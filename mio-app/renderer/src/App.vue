@@ -1,26 +1,18 @@
-<script setup lang="ts">
-import Versions from './components/Versions.vue'
-
-const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
-</script>
-
 <template>
-  <img alt="logo" class="logo" src="./assets/electron.svg" />
-  <div class="creator">Powered by electron-vite</div>
-  <div class="text">
-    Build an Electron app with
-    <span class="vue">Vue</span>
-    and
-    <span class="ts">TypeScript</span>
-  </div>
-  <p class="tip">Please try pressing <code>F12</code> to open the devTool</p>
-  <div class="actions">
-    <div class="action">
-      <a href="https://electron-vite.org/" target="_blank" rel="noreferrer">Documentation</a>
-    </div>
-    <div class="action">
-      <a target="_blank" rel="noreferrer" @click="ipcHandle">Send IPC</a>
-    </div>
-  </div>
-  <Versions />
+    <Frame></Frame>
+    <SideNavigator></SideNavigator>
+    
+    <RouterView class="page"></RouterView>
+    <!-- <Window :mask="true" :title="'示例窗口'" :window-icon="'material-symbols:settings'" :movable="false">
+        <span>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Natus praesentium nulla reiciendis nobis fugiat corporis, perspiciatis reprehenderit voluptatum repellendus quaerat saepe ex recusandae adipisci, fugit, cumque doloribus inventore exercitationem numquam!</span>
+    </Window> -->
 </template>
+<script setup lang="ts">
+import SideNavigator from './components/SideNavigator.vue';
+import Frame from './components/Frame.vue';
+import Window from './windows/Window.vue';
+import Nekoplayer from './components/addon/Nekoplayer.vue';
+import MinecraftList from './windows/MinecraftList.vue';
+
+</script>
+<style></style>
